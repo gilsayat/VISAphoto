@@ -2,12 +2,14 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier> <!-- CRITICAL: Fixes NETSDK1031 SelfContained crash -->
+    
     <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
+    <ImplicitUsings>disable</ImplicitUsings> <!-- CRITICAL: Stops WPF and WinForms from colliding in the background -->
     
     <!-- FRAMEWORK INCLUDES -->
     <UseWPF>true</UseWPF>
-    <UseWindowsForms>true</UseWindowsForms> <!-- CRITICAL: Required for System.Drawing in .NET 8 -->
+    <UseWindowsForms>true</UseWindowsForms> <!-- Required for System.Drawing in .NET 8 -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ApplicationIcon>app.ico</ApplicationIcon>
     
@@ -19,13 +21,16 @@
     <DebugType>none</DebugType>
     <DebugSymbols>false</DebugSymbols>
   </PropertyGroup>
+
   <ItemGroup>
     <Resource Include="app.ico" />
   </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="DlibDotNet" Version="19.21.0.20220724" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2420.47" />
   </ItemGroup>
+
   <ItemGroup>
     <None Update="wwwroot\**\*.*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
