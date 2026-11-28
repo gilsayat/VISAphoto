@@ -16,7 +16,7 @@
     <!-- FORCE SINGLE FILE BUNDLING -->
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
-    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <IncludeNativeLibrariesForSelfExtract>false</IncludeNativeLibrariesForSelfExtract>
     
     <DebugType>none</DebugType>
     <DebugSymbols>false</DebugSymbols>
